@@ -74,6 +74,10 @@ The is_notified(user) function safely checks a user's notification settings. It 
 
 python src/profile_validator.py
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> ce4e69f (Update README)
 **_Expected output:_**
 
 Dorothy: True
