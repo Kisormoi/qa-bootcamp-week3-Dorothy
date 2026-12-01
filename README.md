@@ -1,4 +1,4 @@
-# QA Bootcamp: Week 3 starter
+# QA Bootcamp: Week 3 Dorothy
 
 This is your starting point for Week 3. Create your own copy with **Use this template**, then clone your copy.
 
@@ -56,3 +56,28 @@ You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tes
 from chatbot import ask, all_answers
 from agent import run_agent
 ```
+## Week 3 Day 12 – SQL and Python basics
+
+## SQL Data Quality (sql/data-quality.sql)
+
+Contains SQL queries used to check the rules and find the rows that violet it. If the query returns no rows , the data passes the check.
+
+## Python Basics (python_basics/)
+
+Contains Python exercises covering conditional statements, dictionaries and functions.
+
+## Profile Validator (src/profile_validator.py)
+
+A Python implementation of the Week 2 TypeScript profile validator.
+
+The is_notified(user) function safely checks a user's notification settings. It returns the notification value when available and defaults to False when settings or notifications are missing.
+
+How to run the profile validator:
+
+python src/profile_validator.py
+
+Expected output:
+
+Dorothy: True
+Kisormoi: False
+DKisormoi: False
