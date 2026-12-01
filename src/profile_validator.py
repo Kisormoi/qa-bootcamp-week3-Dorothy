@@ -24,7 +24,11 @@ user3 = {
 
 # notification status
 def is_notified(user):
-    settings = user.get('settings') or {}
+    if not isinstance(user, dict):
+        return False
+    settings = user.get('settings')
+    if not isinstance(settings, dict):
+        return False
     return settings.get('notifications', False)
 
 
@@ -34,6 +38,6 @@ print(user2)
 print(user3)
 
 # check notification status
-print(f'{user1['username']}: {is_notified(user1)}')
-print(f'{user2['username']}: {is_notified(user2)}')
-print(f'{user3['username']}: {is_notified(user3)}')
+print(f"{user1['username']}: {is_notified(user1)}")
+print(f"{user2['username']}: {is_notified(user2)}")
+print(f"{user3['username']}: {is_notified(user3)}")
