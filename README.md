@@ -74,12 +74,16 @@ The is_notified(user) function safely checks a user's notification settings. It 
 
 python src/profile_validator.py
 
-<<<<<<< HEAD
-=======
-
->>>>>>> ce4e69f (Update README)
 **_Expected output:_**
 
 Dorothy: True
 Kisormoi: False
 DKisormoi: False
+
+### Week 3 Day 13 – SQL and Python basics
+
+- Added tests on the sql 5 data rules
+- API test with fixtures - adding product to cart and a missing quantity rejected with error 422
+- First api test 
+- test on validator - pytest
+- Training tests on pytest - test_pytest_basics.py

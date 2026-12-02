@@ -5,7 +5,7 @@ y = 30
 
 #Simple if statement
 if x>y:
-    print(f'{x} is greater than{y}')
+    print(f'{x} is greater than {y}')
 
 #if/else statement
 if x>y:
@@ -15,7 +15,7 @@ else:
 
 #elif statement
 if x>y:
-    print(f'{x} is greater than{y}')
+    print(f'{x} is greater than {y}')
 elif x==y:
     print(f'{x} is equal to {y}')
 else:
