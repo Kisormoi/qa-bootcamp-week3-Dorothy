@@ -87,3 +87,13 @@ DKisormoi: False
 - First api test 
 - test on validator - pytest
 - Training tests on pytest - test_pytest_basics.py
+
+## Week 3 Day 13 
+
+Run the regression tests in the tests/ directory using:
+
+ - pytest
+
+Run today's experiments in the experiments/ directory using:
+
+- pytest experiments/
