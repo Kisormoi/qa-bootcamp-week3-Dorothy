@@ -1,32 +1,45 @@
+
+import pytest
 from profile_validator import is_notified
 
-# Notification enabled test
-def test_notification_enabled():
-    user = {
-        'settings': {
-            'notifications': True
-        }
-    }
-    assert is_notified(user) == True
+# TEST CASES 
+#
+# 1. on:
+#    Notifications are enabled, so the function should return True.
+#
+# 2. no_settings:
+#    The user has no settings, so the function should return False.
+#
+# 3. no_notification_key:
+#    Settings exist, but the notifications key is missing,
+#    so the function should return False.
+#
+# 4. settings_none:
+#    The user's settings value is None,
+#    so the function should return False
 
-#User with no settings
-def test_missing_settings():
-    user = {}
-    
-    assert is_notified(user) == False
 
-#settings exists but notification key is missing
-def test_missing_notification_key():
-    user = {
-        "settings": {}
-    }
-
-    assert is_notified(user) == False
-
-# settings are none
-def test_settings_none():
-    user = {
-        "settings": None
-    }
-
-    assert is_notified(user) == False
+@pytest.mark.parametrize(
+    "user, expected",
+    [
+        (
+            {"settings": {"notifications": True}},
+            True
+        ),
+        (
+            {},
+            False
+        ),
+        (
+            {"settings": {}},
+            False
+        ),
+        (
+            {"settings": None},
+            False
+        ),
+    ],
+    ids=["on", "no_settings", "no_notification_key", "settings_none"]
+)
+def test_is_notified(user, expected):
+    assert is_notified(user) == expected
