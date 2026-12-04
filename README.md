@@ -81,15 +81,15 @@ With strict=True, pytest fails the test suite if a test marked as an expected fa
 
 Expected failures documented with their test names and the reasons they fail.
 
-Test | Expected result | Reason
+|Test | Expected result | Reason|
+|---|---|---|
+|test_order_total_amount_must_match_sum_of_its_order_item_costs | XFAIL |Order 57 records 477.90, but its calculated item total is 467.90. Difference: 10.00|
+|test_every_order_has_atleast_one_item | XFAIL |orders 11 and 36 have no order items|
+|test_every_order_item_has_atleast_one_quantity | XFAIL | 4 order items have o or negative quantities|
+|test_no_two_customers_share_an_email_address | XFAIL | 4 customer records share duplicated email address - two emails were duplicated|
+|test_every_order_has_a_customer | XFAIL | 3 orders referenced non existing customers|
 
-test_order_total_amount_must_match_sum_of_its_order_item_costs | XFAIL |Order 57 records 477.90, but its calculated item total is 467.90. Difference: 10.00
-test_every_order_has_atleast_one_item | XFAIL |orders 11 and 36 have no order items
-test_every_order_item_has_atleast_one_quantity | XFAIL | 4 order items have o or negative quantities
-test_no_two_customers_share_an_email_address | XFAIL | 4 customer records share duplicated email address - two emails were duplicated
-test_every_order_has_a_customer | XFAIL | 3 orders referenced non existing customers
-
-### Week 3 Progress and Deliverables
+## Week 3 Progress and Deliverables
 
 ## Week 3 Day 12 – SQL and Python Basics
 
@@ -141,7 +141,9 @@ Work completed:
 - Used pytest to execute tests from the two directories independently.
 - Run regression tests:
 - Run experimental tests:
-- pytest experiments/
+```bash
+  pytest experiments/
+```
 
 ## Week 3 Day 15 – Capstone
 
