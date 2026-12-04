@@ -1,4 +1,9 @@
+import pytest
 
+@pytest.mark.xfail(
+      strict=True,
+      reason= "Known database defect: 3 orders referenced customer ids that do not exist. Found using LEFT JOIN"
+)
 def test_every_order_has_a_customer(db):
    query = """
         SELECT O.id, O.customer_id 
@@ -13,6 +18,10 @@ def test_every_order_has_a_customer(db):
 
    assert len(violations) == 0, (f"Found {len(violations)} orders without an existing customer: "f"{violations}")
 
+@pytest.mark.xfail(
+      strict=True,
+      reason= "Known database defect: 4 customer records contained duplicated 2 email addresses. Found using GROUP BY"
+)
 def test_no_two_customers_share_an_email_address(db):
    query = """
         SELECT name, email
@@ -30,6 +39,10 @@ def test_no_two_customers_share_an_email_address(db):
 
    assert len(violations) == 0, (f"Found {len(violations)} customers sharing an email address "f"{violations}")
 
+@pytest.mark.xfail(
+      strict=True,
+      reason= "Known database defect: 4 order items had 0 or negative quantities. Found using WHERE quantity < 1"
+)
 def test_every_order_item_has_atleast_one_quantity(db):
    query = """
         SELECT *
@@ -55,7 +68,10 @@ def test_no_product_has_negative_stock(db):
    violations = cursor.fetchall()
 
    assert len(violations) == 0, (f"Found {len(violations)} products with negative stock: "f"{violations}")
-
+@pytest.mark.xfail(
+      strict=True,
+      reason= "Known database defect: orders 11 and 36 have no order items. Found using NOT EXISTS"
+)
 def test_every_order_has_atleast_one_item(db):
    query = """
         SELECT O.id AS order_id

@@ -1,20 +1,24 @@
 # QA Bootcamp: Week 3 Dorothy
 
+This repository contains my week 3 QA Bootcamp exercises . It covers SQL data quality checks , python fundamentals, API testing, pytest and AI feature testing
+
 ## What's in here
 
 | Folder | What it's for |
 |---|---|
 | `data/` | `shop.db`, a SQLite database for an online hardware shop (customers, products, orders, order_items). |
-| `sql/` | Your SQL queries go here. |
-| `python_basics/` | Your Python practice scripts go here. |
+| `sql/` | sql-data-check.sql. |
+| `python_basics/` | conditional.py, dictionary.py, function.py |
 | `src/` | Code you will test: `chatbot/` (a returns-policy chatbot) and `agent/` (a customer-support agent). Treat both as black boxes: test them through their functions and don't read their code. |
-| `tests/` | Your pytest tests. `test_setup.py` checks your environment is ready. |
+| `tests/` | conftest.py, test_api_get_products.py, test_api.py, test_capstone_api.py, test_capstone_shop_data_data.py, test_cart.py, test_profile_validato.py, test_pytest_basics.py, test_shop_data.py |
 
-## You need
+## Requirements
 
-Python 3.9 or newer. Check with `python3 --version` (on Windows: `python --version`).
+- Python 3.9 or newer. Check with `python3 --version` (on Windows: `python --version`).
+- pip
+- Git
 
-## Set up
+## Project SetUp
 
 Create a virtual environment in the project folder:
 
@@ -42,58 +46,107 @@ Install the packages:
 pip install -r requirements.txt
 ```
 
-## Run the tests
+## Running the tests
+The project uses pytest to run automated tests.
+
+Run all regression tests
+
+pytest tests/test_setup.py -v
+```bash
+pytest tests/ -v
+```
+Run a specific test file
+```bash
+pytest tests/test_setup.py -v
+```
+Run experimental tests separately
 
 ```bash
-pytest
+pytest experiments/ -v
 ```
 
-You should see `1 passed`. Because `pytest.ini` puts `src` on the path, your tests can import the code directly:
+The regression tests in tests/ and experimental tests in experiments/ are run separately to keep experimental checks from affecting the main regression suite.
 
-```python
-from chatbot import ask, all_answers
-from agent import run_agent
-```
-### Week 3 Day 12 – SQL and Python basics
+The pytest.ini configuration adds src to the Python path, allowing tests to import application functions directly.
 
- **_SQL Data Quality (sql/data-quality.sql)_**
+Example:
 
-Contains SQL queries used to check the rules and find the rows that violet it. If the query returns no rows , the data passes the check.
+- from chatbot import ask, all_answers
+- from agent import run_agent
 
- **_Python Basics (python_basics/)_**
+## Expected Test Failures
 
-Contains Python exercises covering conditional statements, dictionaries and functions.
+Some tests may be marked as expected failures using @pytest.mark.xfail(strict=True) when they cover known defects.
+With strict=True, pytest fails the test suite if a test marked as an expected failure unexpectedly passes. This is useful because it alerts us when a known defect may have been fixed and the test's marker needs reviewing.
 
- **_Profile Validator (src/profile_validator.py)_**
+Expected failures documented with their test names and the reasons they fail.
+
+Test | Expected result | Reason
+
+test_order_total_amount_must_match_sum_of_its_order_item_costs | XFAIL |Order 57 records 477.90, but its calculated item total is 467.90. Difference: 10.00
+test_every_order_has_atleast_one_item | XFAIL |orders 11 and 36 have no order items
+test_every_order_item_has_atleast_one_quantity | XFAIL | 4 order items have o or negative quantities
+test_no_two_customers_share_an_email_address | XFAIL | 4 customer records share duplicated email address - two emails were duplicated
+test_every_order_has_a_customer | XFAIL | 3 orders referenced non existing customers
+
+### Week 3 Progress and Deliverables
+
+## Week 3 Day 12 – SQL and Python Basics
+
+*SQL Data Quality (sql/data-quality.sql)*
+
+Contains SQL queries used to check database rules and identify records that violate them. If a query returns no rows, the data passes that particular check.
+
+*Python Basics (python_basics/)*
+
+Contains Python exercises covering:
+- Conditional statements.
+- Dictionaries.
+- Functions.
+
+*Profile Validator (src/profile_validator.py)*
 
 A Python implementation of the Week 2 TypeScript profile validator.
 
-The is_notified(user) function safely checks a user's notification settings. It returns the notification value when available and defaults to False when settings or notifications are missing.
+- The is_notified(user) function safely checks a user's notification settings. It returns the notification value when available and defaults to False when settings or notifications are missing.
 
-**_How to run the profile validator:_**
+*How to run the profile validator:*
 
+```bash
 python src/profile_validator.py
+```
 
-**_Expected output:_**
+Expected output:
 
 Dorothy: True
 Kisormoi: False
 DKisormoi: False
 
-### Week 3 Day 13 – SQL and Python basics
+## Week 3 Day 13 – SQL, Python and API Testing
 
-- Added tests on the sql 5 data rules
-- API test with fixtures - adding product to cart and a missing quantity rejected with error 422
-- First api test 
-- test on validator - pytest
-- Training tests on pytest - test_pytest_basics.py
+Work completed:
 
-## Week 3 Day 13 
+- Added SQL checks for five database quality rules.
+- Created API tests using pytest fixtures.
+- Tested adding products to a cart.
+- Tested missing quantity validation and the expected HTTP 422 response.
+- Created the first API test.
+- Tested the profile validator using pytest.
+- Practised pytest fundamentals in test_pytest_basics.py.
 
-Run the regression tests in the tests/ directory using:
+## Week 3 Day 14 – Regression and Experimental Testing
 
- - pytest
-
-Run today's experiments in the experiments/ directory using:
-
+- Ran regression tests separately from experimental tests.
+- Organised experimental checks in the experiments/ directory.
+- Used pytest to execute tests from the two directories independently.
+- Run regression tests:
+- Run experimental tests:
 - pytest experiments/
+
+## Week 3 Day 15 – Capstone
+
+The capstone focused on:
+
+- Toolshop Cart API.
+- Shop Database (data/shop.db).
+The selected assessment areas and test coverage are documented in the relevant deliverables.
