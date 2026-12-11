@@ -1,7 +1,8 @@
 import requests
 import pytest
+from conftest import Base_Url
 
-Base_Url = "https://api.practicesoftwaretesting.com"
+
 # TEST CASE1
 #
 # 1. Test adding 3 different products to the cart.
