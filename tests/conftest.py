@@ -38,22 +38,6 @@ def product_id():
     return first_product["id"]
 
 @pytest.fixture
-def product_ids():
-    r = requests.get(f"{Base_Url}/products", timeout=10)
-
-    assert r.status_code == 200, r.text
-
-    products = r.json()["data"][:3]
-
-    assert len(products) == 3
-
-    ids =[product["id"] for product in products]
-
-    assert all(ids)
-
-    return ids
-
-@pytest.fixture
 def db():
     # Setup: create a connection to the SQLite database
     db_path = Path(__file__).parent.parent / "data" / "shop.db"
